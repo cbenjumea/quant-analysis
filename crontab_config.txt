@@ -1,0 +1,24 @@
+# Configuración de Cron para Actualización Automática de Datos
+#
+# INSTRUCCIONES DE INSTALACIÓN:
+# 1. Ejecuta: crontab -e
+# 2. Presiona 'i' para entrar en modo de edición
+# 3. Copia la línea de abajo (la que NO empieza con #)
+# 4. Pega al final del archivo
+# 5. Presiona 'Esc', luego escribe ':wq' y Enter para guardar
+#
+# HORARIOS RECOMENDADOS (elige uno):
+
+# Opción A: Lunes a Viernes a las 6 PM (después del cierre de mercados USA)
+0 18 * * 1-5 /Users/christianbenjumeaulfsparre/quant-analysis/update_data.sh >> /Users/christianbenjumeaulfsparre/quant-analysis/logs/cron_updates.log 2>&1
+
+# Opción B: Todos los días a las 6 PM
+# 0 18 * * * /Users/christianbenjumeaulfsparre/quant-analysis/update_data.sh >> /Users/christianbenjumeaulfsparre/quant-analysis/logs/cron_updates.log 2>&1
+
+# Opción C: Todos los días a las 10 PM (después del cierre europeo también)
+# 0 22 * * * /Users/christianbenjumeaulfsparre/quant-analysis/update_data.sh >> /Users/christianbenjumeaulfsparre/quant-analysis/logs/cron_updates.log 2>&1
+
+# VERIFICAR QUE FUNCIONA:
+# - Ver cron jobs activos: crontab -l
+# - Ver logs: tail -f /Users/christianbenjumeaulfsparre/quant-analysis/logs/cron_updates.log
+# - Probar manualmente: /Users/christianbenjumeaulfsparre/quant-analysis/update_data.sh
